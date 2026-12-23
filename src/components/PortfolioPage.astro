@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import {content, url, type Locale, type Page} from '../data/portfolio';
+const { locale, page } = Astro.props as {locale:Locale;page:Page};
+const t = content[locale];
+---
+<Base locale={locale} page={page}>
+  {page==='home' && <>
+    <section class="intro hero-grid">
+      <div class="hero-copy">
+        <p class="role">{t.hero.role}</p>
+        <h1>{t.hero.name}</h1>
+        <p class="intro-lead">{t.hero.lead}</p>
+        <p>{t.hero.body}</p>
+        <div class="intro-actions">
+          <a class="primary-link" href={url(locale,'projects')}>{t.hero.projects} <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={url(locale,'experience')}>{t.hero.experience} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-focus">
+        <h2>{t.focusTitle}</h2>
+        {t.focus.map((item,i)=><div class="focus-item"><span class="focus-symbol" aria-hidden="true">{['↳','≡','✓'][i]}</span><div><h3>{item.title}</h3><p>{item.desc}</p></div></div>)}
+      </div>
+    </section>
+    <section class="home-projects" aria-labelledby="projects-heading">
+      <div class="section-heading"><h2 id="projects-heading">{t.projectsTitle}</h2><a class="text-link small" href={url(locale,'projects')}>{t.all} →</a></div>
+      <article class="feature-project">
+        <div class="feature-copy">
+          <p class="status"><span class="status-dot"></span>{t.planned}</p>
+          <h3><a href={url(locale,'immoscope')}>ImmoScope France</a></h3>
+          <p>{t.immodesc}</p><p class="tech-list">Python · PostgreSQL · SQL</p>
+          <a class="small text-link" href={url(locale,'immoscope')}>{t.brief} →</a>
+        </div>
+        <div class="architecture-preview" role="img" aria-label={locale==='fr'?'Flux prévisionnel DVF, Python, PostgreSQL, analyse':'Proposed DVF, Python, PostgreSQL, analytics flow'}>
+          <p class="architecture-caption">{t.arch}</p>
+          <div class="flow-row"><div class="flow-node"><strong>DVF</strong><small>{t.publicData}</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Python</strong><small>{t.ingestion}</small></div></div>
+          <div class="flow-down" aria-hidden="true">↓</div>
+          <div class="flow-row"><div class="flow-node"><strong>{t.analytics}</strong><small>{t.dashboard}</small></div><span class="flow-arrow" aria-hidden="true">←</span><div class="flow-node"><strong>PostgreSQL</strong><small>{t.models}</small></div></div>
+        </div>
+      </article>
+      <div class="project-row"><div><h3>EcoPulse</h3><p>{t.ecoDesc}</p></div><span class="status">{t.proposed}</span></div>
+    </section>
+    <section class="expertise" aria-labelledby="journey-heading">
+      <div class="section-heading"><h2 id="journey-heading">{t.milestonesTitle}</h2><a class="text-link small" href={url(locale,'experience')}>{t.hero.experience} →</a></div>
+      <div class="milestones">{t.milestones.map(m=><div><p class="milestone-date">{m.date}</p><h3>{m.title}</h3><p>{m.desc}</p></div>)}</div>
+    </section>
+  </>}
+  {page==='projects' && <>
+    <header class="page-intro"><h1>{t.titles.projects}</h1><p>{t.projectsIntro}</p></header>
+    <section class="project-list">
+      <div class="section-heading"><h2>{t.firstProject}</h2><span class="status">{t.planned}</span></div>
+      <article class="project-detail-row"><div><h3><a href={url(locale,'immoscope')}>ImmoScope France →</a></h3><p>{t.immodesc}</p><p class="tech-list">Python · PostgreSQL · SQL · BI</p></div><a class="text-link small" href={url(locale,'immoscope')}>{t.brief}</a></article>
+    </section>
+    <section class="project-list"><h2>{t.futureTitle}</h2><p class="muted">{t.futureIntro}</p>{t.future.map(idea=><article class="project-detail-row"><div><h3>{idea.title}</h3><p>{idea.description}</p><p class="tech-list">{idea.stack}</p></div><span class="status">{t.proposed}</span></article>)}</section>
+  </>}
+  {page==='immoscope' && <>
+    <header class="page-intro"><a class="text-link small" href={url(locale,'projects')}>← {t.caseBack}</a><p class="status mt-5"><span class="status-dot"></span>{t.planned} · {t.caseName}</p><h1>ImmoScope France</h1><p>{t.immodesc}</p></header>
+    <section class="case-section"><h2>{t.caseGoal}</h2><p>{t.caseGoalText}</p></section>
+    <section class="case-section"><h2>{t.arch}</h2><p>{t.caseSource}</p><ol class="case-flow">{t.stages.map(stage=><li><strong>{stage[0]}</strong><span>{stage[1]}</span></li>)}</ol></section>
+    <section class="case-section"><h2>{t.acceptance}</h2><ul class="plain-list">{t.criteria.map(c=><li>{c}</li>)}</ul></section>
+    <section class="case-section"><h2>{t.statusHeading}</h2><p>{t.statusText}</p></section>
+  </>}
+  {page==='experience' && <>
+    <header class="page-intro"><h1>{t.experienceHeader}</h1><p>{t.experienceIntro}</p></header>
+    <ol class="experience-timeline">
+      {t.experience.map((exp,index)=><li class:list={['timeline-entry',{current:index===0}]}>
+        <div class="timeline-meta"><span class="timeline-date">{exp.dates}</span><span>{exp.location}</span></div>
+        <article class="timeline-body">
+          <div class="timeline-title"><h2>{exp.role}</h2>{index===0 && <span class="current-label">{locale==='fr'?'En poste':'Current'}</span>}</div>
+          <div class="timeline-company">{exp.company} <span>· {exp.type}</span></div>
+          <p class="timeline-summary">{exp.summary}</p>
+          <ul class="plain-list">{exp.bullets.map(b=><li>{b}</li>)}</ul>
+          <p class="timeline-skills">{exp.skills.join(' · ')}</p>
+        </article>
+      </li>)}
+    </ol>
+    <section class="case-section"><h2>{t.skillHeading}</h2><dl class="skills-detail">{t.skillLabels.map((s,i)=><><dt>{s}</dt><dd>{t.skillValues[i]}</dd></>)}</dl></section>
+  </>}
+  {page==='contact' && <>
+    <header class="page-intro"><h1>{t.titles.contact}</h1><p>{t.contactIntro}</p></header>
+    <div class="contact-list"><a href="https://www.linkedin.com/in/iliass-bikikre"><div><strong>LinkedIn</strong><span>{t.profile}</span></div><span aria-hidden="true">→</span></a><a href="https://github.com/IliassBik"><div><strong>GitHub</strong><span>{t.repos}</span></div><span aria-hidden="true">→</span></a></div>
+  </>}
+</Base>

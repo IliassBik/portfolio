@@ -7,10 +7,13 @@ const prefix = (config.base || '/').replace(/\/$/, '') + '/';
 const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile() && entry.name.endsWith('.html'))
   .map(entry => join(entry.parentPath, entry.name));
-for (const path of ['index.html','projects/index.html','projects/immoscope-france/index.html','experience/index.html','contact/index.html']) await stat(join(dist,path));
+const routes = ['index.html','projects/index.html','projects/immoscope-france/index.html','experience/index.html','contact/index.html'];
+for (const route of routes) for (const locale of ['', 'en/']) await stat(join(dist, locale + route));
 let links = 0;
 for (const file of files) {
   const html = await readFile(file, 'utf8');
+  const expectedLocale = file.startsWith(join(dist,'en') + sep) ? 'en' : 'fr';
+  if (!html.includes(`<html lang="${expectedLocale}"`)) throw Error(`Invalid locale: ${file}`);
   if ((html.match(/<h1(?:\s|>)/g) || []).length !== 1) throw Error(`Expected one h1: ${file}`);
   for (const match of html.matchAll(/(?:href|src)="([^"#?]*)"/g)) {
     if (!match[1].startsWith(prefix)) continue;

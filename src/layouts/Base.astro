@@ -1,24 +1,27 @@
 ---
 import '../styles/global.css';
-const { title, description, active = 'Overview' } = Astro.props;
+import { content, url, type Locale, type Page } from '../data/portfolio';
+const { locale = 'fr', page = 'home' } = Astro.props as {locale:Locale; page:Page};
+const t = content[locale];
+const nav = ['home','projects','experience','contact'] as const;
+const active = page === 'immoscope' ? 'projects' : page;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const home = `${base}/`;
-const nav = [
-  { title: 'Overview', url: home },
-  { title: 'Projects', url: `${base}/projects/` },
-  { title: 'Experience', url: `${base}/experience/` },
-  { title: 'Contact', url: `${base}/contact/` },
-];
-const pageTitle = title === 'Iliass Bikikre' ? title + ' — Data Engineer' : title + ' | Iliass Bikikre';
+const canonical = new URL(url(locale,page), Astro.site);
+const opposite = locale === 'fr' ? 'en' : 'fr';
+const pageTitle = page === 'home' ? 'Iliass Bikikre — Data Engineer' : t.titles[page] + ' | Iliass Bikikre';
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={locale} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={t.descriptions[page]} />
     <meta name="theme-color" content="#181c22" />
     <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={new URL(url('fr',page),Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(url('en',page),Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(url('fr',page),Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <script is:inline>
       try {
@@ -28,24 +31,28 @@ const pageTitle = title === 'Iliass Bikikre' ? title + ' — Data Engineer' : ti
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
+    <a class="skip-link" href="#content">{t.skip}</a>
     <div class="site-frame">
       <header class="site-header">
-        <a href={home} class="brand">Iliass Bikikre<span aria-hidden="true">.</span></a>
+        <a href={url(locale,'home')} class="brand"><span class="brand-mark" aria-hidden="true">IB</span><span>Iliass Bikikre<span class="brand-period">.</span></span></a>
         <div class="header-actions">
-          <a href="https://github.com/IliassBik">GitHub</a>
-          <a href="https://www.linkedin.com/in/iliass-bikikre">LinkedIn</a>
-          <button type="button" class="theme-button" aria-label="Switch to light theme" title="Switch color theme" data-theme-toggle>
-            <span class="theme-label">Light</span>
+          <div class="language-switch" role="group" aria-label={t.language}>
+            <a href={url('fr',page)} class:list={['language-option',{selected:locale==='fr'}]} lang="fr" hreflang="fr" aria-current={locale==='fr'?'true':undefined}>FR</a>
+            <a href={url('en',page)} class:list={['language-option',{selected:locale==='en'}]} lang="en" hreflang="en" aria-current={locale==='en'?'true':undefined}>EN</a>
+          </div>
+          <a class="desktop-social" href="https://github.com/IliassBik">GitHub</a>
+          <a class="desktop-social" href="https://www.linkedin.com/in/iliass-bikikre">LinkedIn</a>
+          <button type="button" class="theme-button" aria-label={t.switchLight} data-theme-toggle data-light-label={t.themeLight} data-dark-label={t.themeDark} data-switch-light={t.switchLight} data-switch-dark={t.switchDark}>
+            <span class="theme-label">{t.themeLight}</span>
           </button>
         </div>
       </header>
       <div class="site-layout">
         <aside class="sidebar">
-          <nav aria-label="Main navigation">
-            {nav.map(({title, url}) => <a href={url} class:list={['nav-link', {active: title === active}]} aria-current={title === active ? 'page' : undefined}>{title}</a>)}
+          <nav aria-label={locale==='fr'?'Navigation principale':'Main navigation'}>
+            {nav.map(key => <a href={url(locale,key)} class:list={['nav-link', {active: key===active}]} aria-current={key===active?'page':undefined}>{t.nav[key]}</a>)}
           </nav>
-          <div class="sidebar-info">Based in France</div>
+          <div class="sidebar-info"><span class="location-dot"></span>{t.hero.stamp}</div>
         </aside>
         <main class="main-content" id="content">
           <slot />
@@ -60,9 +67,11 @@ const pageTitle = title === 'Iliass Bikikre' ? title + ' — Data Engineer' : ti
       const switcher = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
       const label = switcher?.querySelector('.theme-label');
       function refresh() {
-        const next = document.documentElement.dataset.theme === 'light' ? 'Dark' : 'Light';
-        if (label) label.textContent = next;
-        switcher?.setAttribute('aria-label', 'Switch to ' + next.toLowerCase() + ' theme');
+        const light = document.documentElement.dataset.theme === 'light';
+        const nextLabel = light ? switcher?.dataset.darkLabel : switcher?.dataset.lightLabel;
+        const ariaLabel = light ? switcher?.dataset.switchDark : switcher?.dataset.switchLight;
+        if (label && nextLabel) label.textContent = nextLabel;
+        if (ariaLabel) switcher?.setAttribute('aria-label', ariaLabel);
       }
       switcher?.addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';

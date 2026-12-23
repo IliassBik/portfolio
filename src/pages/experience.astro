@@ -1,21 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
+import PortfolioPage from '../components/PortfolioPage.astro';
 ---
-<Base title="Experience" description="Professional background and data engineering expertise." active="Experience">
-  <header class="page-intro"><h1>Experience</h1><p>Business-driven data engineering, from defining requirements to building, validating and maintaining data solutions.</p></header>
-  <section class="case-section">
-    <div class="section-heading"><h2>Scal-e</h2><span class="muted small">Mar 2023 – Present</span></div>
-    <h3>IT Consultant &amp; Data Engineer</h3>
-    <ul class="plain-list">
-      <li>Translate business requirements into technical data models and integration solutions.</li>
-      <li>Integrate heterogeneous sources through files, databases, REST APIs and web services.</li>
-      <li>Develop and optimize SQL and data-processing scripts, and define data-quality controls.</li>
-      <li>Document technical designs, prepare acceptance tests and investigate data-processing issues.</li>
-      <li>Contribute to knowledge sharing and the technical development of junior team members.</li>
-    </ul>
-  </section>
-  <section class="case-section"><h2>Technical expertise</h2>
-    <dl class="skills-detail"><dt>Languages and databases</dt><dd>SQL, MySQL, PHP</dd><dt>Integration</dt><dd>ETL/ELT, REST APIs, web services, file-based pipelines</dd><dt>Data design</dt><dd>Relational modeling, datamarts, data quality, query optimization</dd><dt>Business areas</dt><dd>Customer data platforms, CRM, marketing data and loyalty</dd></dl>
-  </section>
-  <section class="case-section"><h2>Learning roadmap</h2><p>Through my personal projects, I plan to deepen my practice of Python, PostgreSQL, Docker, Airflow, dbt, CI/CD, Spark and streaming.</p></section>
-</Base>
+<PortfolioPage locale="fr" page="experience" />

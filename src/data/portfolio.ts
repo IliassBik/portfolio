@@ -1,0 +1,75 @@
+export type Locale = 'fr' | 'en';
+export type Page = 'home' | 'projects' | 'immoscope' | 'experience' | 'contact';
+
+export const routes: Record<Page, string> = { home:'', projects:'projects/', immoscope:'projects/immoscope-france/', experience:'experience/', contact:'contact/' };
+export function url(locale: Locale, page: Page) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return base + '/' + (locale === 'en' ? 'en/' : '') + routes[page];
+}
+
+type Experience = {
+  company: string; dates: string; location: string; role: string; type: string;
+  summary: string; bullets: string[]; skills: string[];
+};
+const experienceFR: Experience[] = [
+  {company:'Scal-e', dates:'Mars 2023 – Aujourd’hui', location:'Paris, France', role:'Consultant IT & Data Engineer', type:'CDI', summary:'Conception, intégration et fiabilisation de solutions data dans un environnement CDP, MarTech et fidélisation.', bullets:['Analyse des besoins métiers et conception de modèles de données relationnels.','Intégration de fichiers, bases de données, API REST et webservices.','Développement et optimisation SQL, traitements de données et contrôles qualité.','Documentation technique, recette, diagnostic et résolution d’incidents.','Partage des bonnes pratiques et accompagnement de profils juniors.'], skills:['SQL / MySQL','PHP','ETL / ELT','API REST','Qualité des données']},
+  {company:'PRYLE INDUSTRIES', dates:'Févr. 2021 – Mai 2022', location:'Casablanca, Maroc', role:'Directeur général', type:'Temps plein', summary:'Développement d’une activité de produits imprimés personnalisables.', bullets:['Création d’un site web dynamique pour la vente et la personnalisation des produits imprimés.','Gestion des relations avec les fournisseurs et les clients.'], skills:['PHP','Développement commercial','Développement web']},
+  {company:'HKAZNETWORK', dates:'Mars 2020 – Août 2020', location:'Casablanca-Settat, Maroc', role:'Stage de fin d’études', type:'Stage', summary:'Projet de radio communautaire dans le cadre de Smart-city Zenata.', bullets:['Réalisation d’un mécanisme API dédié à la gestion de la radio communautaire.'], skills:['SQL','Node.js','API']},
+  {company:'Payment Center For Africa – PCA', dates:'Juil. 2019 – Août 2019', location:'Casablanca, Maroc', role:'Stage d’application', type:'Stage', summary:'Première expérience appliquée aux données bancaires et au suivi opérationnel.', bullets:['Manipulation d’une base de données de transactions bancaires quotidiennes.','Conception et amorce de réalisation d’une interface de suivi des problèmes et incidents.'], skills:['SQL','PHP']},
+  {company:'Banque Centrale Populaire – BCP', dates:'Juil. 2018', location:'Casablanca, Maroc', role:'Stage d’observation', type:'Stage', summary:'Découverte des méthodes de gestion de projet.', bullets:['Étude et application des méthodes de management de projet (MMP).'], skills:['Gestion de projet']},
+];
+const experienceEN: Experience[] = [
+  {company:'Scal-e', dates:'Mar 2023 – Present', location:'Paris, France', role:'IT Consultant & Data Engineer', type:'Permanent', summary:'Designing, integrating and improving data solutions for CDP, MarTech and loyalty use cases.', bullets:['Analyze business requirements and design relational data models.','Integrate files, databases, REST APIs and web services.','Develop and optimize SQL queries, data processing and data-quality controls.','Document technical designs, run acceptance tests and investigate incidents.','Share good practices and support junior colleagues.'], skills:['SQL / MySQL','PHP','ETL / ELT','REST APIs','Data quality']},
+  {company:'PRYLE INDUSTRIES', dates:'Feb 2021 – May 2022', location:'Casablanca, Morocco', role:'General Manager', type:'Full-time', summary:'Developed a business centered on customizable printed products.', bullets:['Created a dynamic website for the sale and personalization of printed products.','Managed relationships with suppliers and customers.'], skills:['PHP','Business development','Web development']},
+  {company:'HKAZNETWORK', dates:'Mar 2020 – Aug 2020', location:'Casablanca-Settat, Morocco', role:'Graduation internship', type:'Internship', summary:'Community radio project within the Smart-city Zenata initiative.', bullets:['Built an API mechanism dedicated to managing the community radio.'], skills:['SQL','Node.js','APIs']},
+  {company:'Payment Center For Africa – PCA', dates:'Jul 2019 – Aug 2019', location:'Casablanca, Morocco', role:'Application internship', type:'Internship', summary:'Early experience working with banking data and operational monitoring.', bullets:['Worked with a database of daily banking transactions.','Designed and began implementing an interface to track issues and incidents.'], skills:['SQL','PHP']},
+  {company:'Banque Centrale Populaire – BCP', dates:'Jul 2018', location:'Casablanca, Morocco', role:'Observation internship', type:'Internship', summary:'Introduction to project management methods.', bullets:['Studied and applied project management methods (MMP).'], skills:['Project management']},
+];
+export const content = {
+ fr: {
+  nav:{home:'Accueil',projects:'Projets',experience:'Parcours',contact:'Contact'},
+  titles:{home:'Iliass Bikikre',projects:'Projets',immoscope:'ImmoScope France',experience:'Parcours professionnel',contact:'Contact'},
+  descriptions:{home:'Portfolio d’Iliass Bikikre, Data Engineer et consultant data.',projects:'Projets personnels de Data Engineering.',immoscope:'Cahier des charges du projet ImmoScope France.',experience:'Expériences professionnelles et compétences techniques.',contact:'Retrouvez Iliass Bikikre sur LinkedIn et GitHub.'},
+  hero:{role:'Data Engineer / Consultant technique Data',name:'Bonjour, moi c’est Iliass.',lead:'J’intègre, structure et fiabilise les données pour répondre à des besoins métiers concrets.',body:'Mon portfolio rassemble mes projets personnels, mes décisions techniques et les enseignements tirés de leur mise en œuvre.',projects:'Découvrir mes projets',experience:'Mon parcours',stamp:'Basé en France'},
+  focusTitle:'Ce que je fais', focus:[{title:'Intégration',desc:'Flux, API, pipelines'},{title:'Modélisation',desc:'SQL, datamarts, modèles relationnels'},{title:'Qualité',desc:'Contrôles, fiabilité, performance'}],
+  projectsTitle:'Projets personnels', all:'Tous les projets', planned:'Prévu', proposed:'Proposé', brief:'Voir le projet', arch:'Architecture prévisionnelle', publicData:'Données publiques', ingestion:'Ingestion', models:'Modèles de données', analytics:'Analyse', dashboard:'Tableau de bord',
+  immodesc:'Analyser les transactions immobilières françaises à partir de données publiques, de l’ingestion à la restitution.',
+  ecoDesc:'Suivi d’indicateurs économiques multi-sources.',
+  milestonesTitle:'Mon parcours en quelques étapes', milestones:[{date:'2023 – Aujourd’hui',title:'Data Engineering & conseil technique',desc:'Intégration, modélisation et solutions data.'},{date:'2021 – 2022',title:'Entrepreneuriat & développement web',desc:'Produits personnalisés et gestion opérationnelle.'},{date:'2018 – 2020',title:'Premières expériences techniques',desc:'API, données bancaires et gestion de projet.'}],
+  experienceHeader:'Mon parcours', experienceIntro:'Un parcours qui relie développement, gestion de projet, entrepreneuriat et Data Engineering.', experience:experienceFR,
+  skillHeading:'Compétences techniques', skillLabels:['Langages & bases','Intégration','Modélisation & qualité','Domaines métiers'], skillValues:['SQL, MySQL, PHP','ETL/ELT, API REST, webservices, pipelines fichiers','Modélisation relationnelle, datamarts, qualité des données, optimisation SQL','CDP, CRM, marketing data et fidélisation'],
+  projectsIntro:'Des projets personnels indépendants de mon activité professionnelle. Chaque étude de cas documentera ses sources, ses choix techniques, ses tests et ses résultats mesurés.',
+  firstProject:'Premier projet', futureTitle:'Pistes à explorer', futureIntro:'Projets proposés : leur périmètre et leur stack restent à valider.',
+  future:[{title:'EcoPulse',description:'Indicateurs économiques collectés et normalisés à partir de plusieurs API publiques.',stack:'Python · PostgreSQL · Airflow'},{title:'Data Jobs Observatory',description:'Modèle de données pour analyser les métiers et compétences de la data.',stack:'Python · dbt · GitHub Actions'},{title:'Urban Mobility Lakehouse',description:'Traitement batch de données de mobilité avec architecture en couches.',stack:'PySpark · Delta Lake'},{title:'FlightStream',description:'Pipeline événementiel avec source autorisée ou rejeu de données.',stack:'Kafka · Streaming'}],
+  caseBack:'Tous les projets', caseName:'Cadrage du projet', caseGoal:'Objectif', caseGoalText:'Construire un pipeline reproductible avec une granularité de transaction explicite, des règles de qualité et des indicateurs documentés.',
+  caseSource:'La source candidate est DVF. Sa licence, sa couverture et sa granularité seront vérifiées avant l’implémentation.',
+  stages:[['Ingestion','Python · fichiers sources et provenance'],['Stockage brut','PostgreSQL · données brutes et métadonnées'],['Validation et modélisation','SQL · qualité, granularité et rejets'],['Analyse','BI · indicateurs documentés et filtres']],
+  acceptance:'Critères de validation', criteria:['La relance d’un import ne crée pas de doublons.','Les lignes conservées et rejetées sont réconciliables avec la source.','Les indicateurs par transaction correspondent aux échantillons vérifiés manuellement.','L’installation et les résultats sont reproductibles et documentés.'],
+  statusHeading:'État actuel', statusText:'Le projet n’est pas encore implémenté. La source, le périmètre et les choix techniques restent à valider. Le code, les tests, les résultats et le tableau de bord seront ajoutés quand ils seront disponibles.',
+  contactIntro:'Pour échanger sur un projet, partager un retour ou discuter d’une opportunité professionnelle, vous pouvez me retrouver ici.', profile:'Profil professionnel', repos:'Dépôts et projets personnels', skip:'Aller au contenu',
+  themeDark:'Sombre', themeLight:'Clair', language:'Langue', switchLight:'Passer au thème clair',switchDark:'Passer au thème sombre',
+ },
+ en: {
+  nav:{home:'Overview',projects:'Projects',experience:'Experience',contact:'Contact'},
+  titles:{home:'Iliass Bikikre',projects:'Projects',immoscope:'ImmoScope France',experience:'Professional experience',contact:'Contact'},
+  descriptions:{home:'Personal portfolio of Iliass Bikikre, Data Engineer and Technical Data Consultant.',projects:'Personal Data Engineering projects.',immoscope:'Project brief for ImmoScope France.',experience:'Professional experience and technical expertise.',contact:'Connect with Iliass Bikikre on LinkedIn or GitHub.'},
+  hero:{role:'Data Engineer / Technical Data Consultant',name:'Hi, I’m Iliass.',lead:'I integrate, structure and improve data to solve real business needs.',body:'This portfolio documents my personal projects, the technical decisions behind them and what I learn along the way.',projects:'Explore my projects',experience:'My experience',stamp:'Based in France'},
+  focusTitle:'What I do', focus:[{title:'Data integration',desc:'ETL/ELT, APIs, pipelines'},{title:'Data modeling',desc:'SQL, datamarts, relational models'},{title:'Data quality',desc:'Validation, reliability, performance'}],
+  projectsTitle:'Personal projects', all:'View all projects', planned:'Planned', proposed:'Proposed', brief:'Read project brief', arch:'Proposed architecture', publicData:'Public data', ingestion:'Ingestion', models:'Data models', analytics:'Analytics', dashboard:'Dashboard',
+  immodesc:'Analyze French property transactions using public datasets, from ingestion to analytics.',
+  ecoDesc:'Multi-source economic indicators.',
+  milestonesTitle:'My journey in a few steps', milestones:[{date:'2023 – Present',title:'Data engineering & technical consulting',desc:'Integration, modeling and data solutions.'},{date:'2021 – 2022',title:'Entrepreneurship & web development',desc:'Customized products and business operations.'},{date:'2018 – 2020',title:'Early technical experience',desc:'APIs, banking data and project management.'}],
+  experienceHeader:'My experience', experienceIntro:'A journey connecting development, project management, entrepreneurship and data engineering.', experience:experienceEN,
+  skillHeading:'Technical expertise', skillLabels:['Languages & databases','Integration','Modeling & quality','Business domains'], skillValues:['SQL, MySQL, PHP','ETL/ELT, REST APIs, web services, file-based pipelines','Relational modeling, datamarts, data quality, SQL optimization','CDP, CRM, marketing data and loyalty'],
+  projectsIntro:'Personal projects developed independently of my professional work. Each case study will document its sources, technical choices, tests and measured results.',
+  firstProject:'First project', futureTitle:'Future directions', futureIntro:'Proposed projects; scope and technology choices still need validation.',
+  future:[{title:'EcoPulse',description:'Economic indicators collected and normalized from multiple public APIs.',stack:'Python · PostgreSQL · Airflow'},{title:'Data Jobs Observatory',description:'A data model for exploring roles and skills in the data job market.',stack:'Python · dbt · GitHub Actions'},{title:'Urban Mobility Lakehouse',description:'Batch processing of public mobility datasets with a layered data architecture.',stack:'PySpark · Delta Lake'},{title:'FlightStream',description:'An event streaming pipeline using an authorized live feed or replay.',stack:'Kafka · Streaming'}],
+  caseBack:'All projects', caseName:'Project brief', caseGoal:'Objective', caseGoalText:'Build a reproducible pipeline with a clearly defined transaction grain, data-quality rules and documented analytical metrics.',
+  caseSource:'The candidate source is DVF. Its license, coverage and granularity will be checked before implementation.',
+  stages:[['Ingest','Python · source files and provenance'],['Stage','PostgreSQL · raw records and batch metadata'],['Validate and model','SQL · data quality, grain and rejects'],['Analyze','BI · documented indicators and filters']],
+  acceptance:'Acceptance criteria', criteria:['Rerunning an import does not introduce duplicates.','Records retained and rejected can be reconciled with source counts.','Transaction-level metrics match manually checked samples.','Installation and results are reproducible and documented.'],
+  statusHeading:'Current status', statusText:'Not implemented yet. The dataset, scope and technology choices still require validation. Code, tests, measured results and a dashboard will be added when available.',
+  contactIntro:'For professional conversations, project feedback or collaboration, you can find me here.', profile:'Professional profile', repos:'Personal repositories and projects', skip:'Skip to content',
+  themeDark:'Dark', themeLight:'Light', language:'Language', switchLight:'Switch to light theme',switchDark:'Switch to dark theme',
+ }
+} as const;

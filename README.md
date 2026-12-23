@@ -1,6 +1,6 @@
 # Iliass Bikikre — Data Engineering Portfolio
 
-A personal portfolio of technical project briefs and future engineering case studies, built with Astro and Tailwind CSS.
+A bilingual personal portfolio of technical project briefs, career experience and future engineering case studies, built with Astro and Tailwind CSS. French is the default language; English uses /en/.
 
 ## Run locally
 
@@ -20,7 +20,9 @@ npm run preview
 
 ## Structure
 
-- `src/pages/`: overview, projects, experience and contact.
+- `src/pages/`: French and English routes for overview, projects, experience and contact.
+- `src/data/portfolio.ts`: localized content and verified career history.
+- `src/components/PortfolioPage.astro`: shared page views.
 - `src/layouts/Base.astro`: navigation, theme and shared layout.
 - `src/styles/global.css`: visual identity and responsive behavior.
 - `src/pages/projects/immoscope-france.astro`: first proposed project brief.
@@ -28,7 +30,7 @@ npm run preview
 ## GitHub Pages (after approval)
 
 The configuration assumes a repository named `portfolio` owned by `IliassBik`.
-The site has not been published. The deployment workflow intentionally uses
+The deployment workflow intentionally uses
 manual dispatch, rather than deploying every commit.
 
 1. Create a repository named `portfolio` and add these reviewed files.
@@ -48,4 +50,4 @@ results after implementation and review.
 ## Verification
 
 `npm run check` builds the static site and checks the expected routes, one H1 per page, and local link/asset targets.
-The initial release was also exercised in Chromium at desktop and mobile widths (1440, 390 and 320 px), including theme persistence. Deployment itself has not yet been tested.
+The initial release was exercised in Chromium at desktop and mobile widths (1440, 390 and 320 px), including theme persistence. Deployment itself has not yet been tested.

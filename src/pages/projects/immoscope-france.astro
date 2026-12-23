@@ -1,25 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import PortfolioPage from '../../components/PortfolioPage.astro';
 ---
-<Base title="ImmoScope France" description="Planned project brief for a French property transaction data pipeline." active="Projects">
-  <header class="page-intro">
-    <a class="text-link small" href={`${base}/projects/`}>← All projects</a>
-    <p class="status mt-5"><span class="status-dot"></span> Planned · Project brief</p>
-    <h1>ImmoScope France</h1>
-    <p>A public-data pipeline to explore property transactions, prices and geographic trends in France.</p>
-  </header>
-  <section class="case-section"><h2>Objective</h2><p>Build a reproducible pipeline with a clearly defined transaction grain, data-quality rules and documented analytical metrics.</p></section>
-  <section class="case-section"><h2>Proposed architecture</h2><p>The candidate source is the public DVF dataset. Its current license, coverage and granularity will be checked before implementation.</p>
-    <ol class="case-flow">
-      <li><strong>Ingest</strong><span>Python · source files and provenance</span></li>
-      <li><strong>Stage</strong><span>PostgreSQL · raw records and batch metadata</span></li>
-      <li><strong>Validate and model</strong><span>SQL · data quality, transaction grain and rejects</span></li>
-      <li><strong>Analyze</strong><span>BI · documented indicators and filters</span></li>
-    </ol>
-  </section>
-  <section class="case-section"><h2>Acceptance criteria</h2>
-    <ul class="plain-list"><li>Rerunning an import does not introduce duplicates.</li><li>Records retained and rejected can be reconciled with source counts.</li><li>Transaction-level metrics match manually checked samples.</li><li>Installation and results are reproducible and documented.</li></ul>
-  </section>
-  <section class="case-section"><h2>Current status</h2><p>Not implemented yet. The dataset, scope and technology choices still require validation. Code, measured results, tests and a dashboard will be added when available.</p></section>
-</Base>
+<PortfolioPage locale="fr" page="immoscope" />
