@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ideas = [
+  {title:'EcoPulse', description:'Economic indicators from multiple public APIs, with orchestration and quality checks.', stack:'Python · PostgreSQL · Airflow'},
+  {title:'Data Jobs Observatory', description:'A model for exploring skills and roles in the data job market.', stack:'Python · dbt · GitHub Actions'},
+  {title:'Urban Mobility Lakehouse', description:'Batch processing of public mobility datasets with a layered data architecture.', stack:'PySpark · Delta Lake'},
+  {title:'FlightStream', description:'An event streaming pipeline using an authorized live feed or a replay.', stack:'Kafka · Stream processing'},
+];
+---
+<Base title="Projects" description="Planned personal data engineering projects, from ingestion to streaming." active="Projects">
+  <header class="page-intro"><h1>Projects</h1><p>Personal data engineering projects, developed independently of my professional work. Each study will document its data sources, design choices, implementation and verified results.</p></header>
+  <section class="project-list">
+    <div class="section-heading"><h2>First project</h2><span class="status">Planned</span></div>
+    <article class="project-detail-row"><div><h3><a href={`${base}/projects/immoscope-france/`}>ImmoScope France <span aria-hidden="true">→</span></a></h3><p>A reproducible pipeline for public French real estate data.</p><p class="tech-list">Python · PostgreSQL · SQL · BI</p></div><a class="text-link small" href={`${base}/projects/immoscope-france/`}>Project brief</a></article>
+  </section>
+  <section class="project-list">
+    <h2>Future directions</h2>
+    <p class="muted">Proposed projects; scope and technology choices may evolve.</p>
+    {ideas.map(idea => <article class="project-detail-row"><div><h3>{idea.title}</h3><p>{idea.description}</p><p class="tech-list">{idea.stack}</p></div><span class="status">Proposed</span></article>)}
+  </section>
+</Base>
